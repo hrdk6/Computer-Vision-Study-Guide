@@ -6,9 +6,11 @@ import {
   FileText,
   Home,
   Menu,
+  Moon,
   Printer,
   Search,
   Sigma,
+  Sun,
   X,
 } from 'lucide-react';
 import { allModules } from './data';
@@ -24,11 +26,20 @@ type ActiveRoute =
   | { view: 'labs' };
 
 const STORAGE_KEY = 'cv-18ai742-mastered-v1';
+const THEME_KEY = 'cv-18ai742-theme-v1';
 
 export default function App() {
   const [route, setRoute] = useState<ActiveRoute>({ view: 'overview' });
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      return saved === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
   const [masteredIds, setMasteredIds] = useState<Set<string>>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -37,6 +48,15 @@ export default function App() {
       return new Set();
     }
   });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [theme]);
 
   useEffect(() => {
     try {
@@ -239,10 +259,20 @@ export default function App() {
               />
             </div>
           </div>
-          <span className="fidelity-badge">
-            <CheckCircle2 size={15} />
-            Strictly Course-Faithful (Zero Extra Material)
-          </span>
+          <div className="top-bar-right">
+            <button
+              className="theme-toggle-btn"
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            >
+              {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+              {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            </button>
+            <span className="fidelity-badge">
+              <CheckCircle2 size={15} />
+              Strictly Course-Faithful (Zero Extra Material)
+            </span>
+          </div>
         </header>
 
         <main className="workspace-inner">

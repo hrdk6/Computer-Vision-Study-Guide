@@ -30,7 +30,7 @@ export const LabSandboxView: React.FC = () => {
               className="topic-chip"
               style={
                 selected === l.id
-                  ? { background: 'var(--cobalt)', color: '#FFFFFF', borderColor: 'var(--cobalt)' }
+                  ? { background: 'var(--cobalt-btn)', color: '#FFFFFF', borderColor: 'var(--cobalt-btn)' }
                   : undefined
               }
               onClick={() => setSelected(l.id)}
