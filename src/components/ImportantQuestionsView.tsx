@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CheckCircle2, ChevronDown, ChevronRight, Circle, BookOpen, Pencil } from 'lucide-react';
 import { ImportantQuestion } from '../types';
 import { MathDisplay, RichText } from './MathBlock';
@@ -10,6 +10,8 @@ interface ImportantQuestionsViewProps {
   masteredIds: Set<string>;
   onToggleMastered: (id: string) => void;
   onJumpToSection?: (sectionId: string) => void;
+  focusedQuestionId?: string;
+  focusNonce?: number;
 }
 
 export const ImportantQuestionsView: React.FC<ImportantQuestionsViewProps> = ({
@@ -19,10 +21,26 @@ export const ImportantQuestionsView: React.FC<ImportantQuestionsViewProps> = ({
   masteredIds,
   onToggleMastered,
   onJumpToSection,
+  focusedQuestionId,
+  focusNonce,
 }) => {
-  const [openIds, setOpenIds] = useState<Set<string>>(() =>
-    questions.length > 0 ? new Set([questions[0].id]) : new Set()
-  );
+  const [openIds, setOpenIds] = useState<Set<string>>(() => {
+    if (focusedQuestionId) return new Set([focusedQuestionId]);
+    return questions.length > 0 ? new Set([questions[0].id]) : new Set();
+  });
+
+  useEffect(() => {
+    if (!focusedQuestionId) return;
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      next.add(focusedQuestionId);
+      return next;
+    });
+    const timer = setTimeout(() => {
+      document.getElementById(focusedQuestionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [focusedQuestionId, focusNonce]);
 
   const toggleOpen = (id: string) => {
     setOpenIds((prev) => {
@@ -73,7 +91,7 @@ export const ImportantQuestionsView: React.FC<ImportantQuestionsViewProps> = ({
           const isOpen = openIds.has(q.id);
           const isMastered = masteredIds.has(q.id);
           return (
-            <article key={q.id} className={`iq-item ${isMastered ? 'mastered' : ''}`}>
+            <article key={q.id} id={q.id} className={`iq-item ${isMastered ? 'mastered' : ''} ${focusedQuestionId === q.id ? 'focused' : ''}`}>
               <button
                 className="iq-header"
                 onClick={() => toggleOpen(q.id)}

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Box, BookOpen, HelpCircle } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Box, BookOpen, HelpCircle, ListTree, ChevronDown, ChevronRight } from 'lucide-react';
 import { ModuleData } from '../types';
 import { MathDisplay, RichText } from './MathBlock';
 import { ExamDiagram } from './ExamDiagrams';
@@ -13,6 +13,11 @@ import { Module5Lab } from './labs/Module5Lab';
 interface ModuleViewProps {
   moduleData: ModuleData;
   initialTab?: 'notes' | 'questions';
+  targetId?: string;
+  targetNonce?: number;
+  activeSectionId?: string;
+  onActiveSectionChange?: (sectionId: string) => void;
+  onTabChange?: (tab: 'notes' | 'questions') => void;
   masteredIds: Set<string>;
   onToggleMastered: (id: string) => void;
   onNavigateModule?: (moduleId: number) => void;
@@ -21,12 +26,61 @@ interface ModuleViewProps {
 export const ModuleView: React.FC<ModuleViewProps> = ({
   moduleData,
   initialTab = 'notes',
+  targetId,
+  targetNonce,
+  activeSectionId,
+  onActiveSectionChange,
+  onTabChange,
   masteredIds,
   onToggleMastered,
   onNavigateModule,
 }) => {
   const [tab, setTab] = useState<'notes' | 'questions'>(initialTab);
   const [labPreset, setLabPreset] = useState<string | undefined>(undefined);
+  const [tocOpen, setTocOpen] = useState(true);
+
+  useEffect(() => {
+    setTab(initialTab);
+  }, [initialTab, moduleData.id]);
+
+  useEffect(() => {
+    if (tab === 'notes' && targetId) {
+      const timer = setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        onActiveSectionChange?.(targetId);
+      }, 70);
+      return () => clearTimeout(timer);
+    }
+  }, [tab, targetId, targetNonce, onActiveSectionChange]);
+
+  // Scroll-spy for active sub-topic highlight in sidebar
+  useEffect(() => {
+    if (tab !== 'notes' || !onActiveSectionChange) return;
+    const sectionEls = moduleData.sections
+      .map((s) => document.getElementById(s.id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (sectionEls.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          onActiveSectionChange(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-84px 0px -65% 0px', threshold: 0.05 }
+    );
+
+    sectionEls.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [tab, moduleData.sections, onActiveSectionChange]);
+
+  const switchTab = (next: 'notes' | 'questions') => {
+    setTab(next);
+    onTabChange?.(next);
+  };
 
   const handleActivatePreset = (presetId: string) => {
     setLabPreset(presetId);
@@ -35,10 +89,11 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
   };
 
   const handleJumpToSection = (sectionId: string) => {
-    setTab('notes');
+    switchTab('notes');
     setTimeout(() => {
       const el = document.getElementById(sectionId);
       el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      onActiveSectionChange?.(sectionId);
     }, 60);
   };
 
@@ -73,7 +128,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
             role="tab"
             aria-selected={tab === 'notes'}
             className={`segment-btn ${tab === 'notes' ? 'active' : ''}`}
-            onClick={() => setTab('notes')}
+            onClick={() => switchTab('notes')}
           >
             <BookOpen size={15} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 6 }} />
             Full Study Notes ({moduleData.sections.length})
@@ -82,7 +137,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
             role="tab"
             aria-selected={tab === 'questions'}
             className={`segment-btn ${tab === 'questions' ? 'active' : ''}`}
-            onClick={() => setTab('questions')}
+            onClick={() => switchTab('questions')}
           >
             <HelpCircle size={15} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 6 }} />
             Important Questions ({moduleData.importantQuestions.length > 0 ? moduleData.importantQuestions.length : 'Pending'})
@@ -92,15 +147,38 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
 
       {tab === 'notes' ? (
         <>
-          {renderLab()}
-
-          <nav className="topic-jump-bar" aria-label="Module topics">
-            {moduleData.sections.map((sec) => (
-              <a key={sec.id} href={`#${sec.id}`} className="topic-chip">
-                {sec.title}
-              </a>
-            ))}
+          <nav className="subtopics-directory" aria-label={`Module ${moduleData.id} sub-topics`}>
+            <button
+              className="subtopics-dir-header"
+              onClick={() => setTocOpen((o) => !o)}
+              aria-expanded={tocOpen}
+            >
+              <span className="subtopics-dir-title">
+                <ListTree size={16} />
+                Sub-Topics in Module {moduleData.id} ({moduleData.sections.length})
+              </span>
+              <span className="subtopics-dir-toggle">
+                {tocOpen ? 'Hide list' : 'Show list'}
+                {tocOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+              </span>
+            </button>
+            {tocOpen && (
+              <div className="subtopics-dir-grid">
+                {moduleData.sections.map((sec) => (
+                  <button
+                    key={sec.id}
+                    className={`subtopics-dir-item ${activeSectionId === sec.id ? 'active' : ''}`}
+                    onClick={() => handleJumpToSection(sec.id)}
+                  >
+                    <span className="subtopics-dir-name">{sec.title}</span>
+                    <span className="subtopics-dir-ref">{sec.slideRef}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </nav>
+
+          {renderLab()}
 
           <div className="study-sheet">
             {moduleData.sections.map((sec) => (
@@ -219,7 +297,7 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
             <button
               className="btn-primary"
               onClick={() => {
-                setTab('questions');
+                switchTab('questions');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             >
@@ -248,6 +326,8 @@ export const ModuleView: React.FC<ModuleViewProps> = ({
           masteredIds={masteredIds}
           onToggleMastered={onToggleMastered}
           onJumpToSection={handleJumpToSection}
+          focusedQuestionId={targetId}
+          focusNonce={targetNonce}
         />
       )}
     </div>
