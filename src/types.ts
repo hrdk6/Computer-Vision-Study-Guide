@@ -6,22 +6,65 @@ export interface FormulaItem {
   examNote?: string;
 }
 
+export type DiagramType =
+  // Module 1
+  | 'human-vs-cv'
+  | 'pinhole-geometry'
+  | 'similar-triangles'
+  | 'sensor-and-calibration'
+  | 'fov-triangle'
+  | 'projection-compare'
+  | 'rodrigues-axis-angle'
+  // Module 2
+  | 'linear-filter-overview'
+  | 'conv-kernel-grid'
+  | 'box-vs-gaussian-blur'
+  | 'gaussian-bell-sigma'
+  | 'discrete-gaussian-grid'
+  | 'finite-diff-strip'
+  | 'conv-sliding'
+  | 'shift-invariance-camera'
+  | 'lsi-impulse-derivation'
+  | 'impulse-response-2d'
+  | 'aliasing-spectrum'
+  // Module 3
+  | 'stereopsis-horopter'
+  | 'epipolar-2d'
+  | 'stereo-depth-triangles'
+  | 'stereo-triangulation'
+  | 'geometric-vs-algebraic-recon'
+  | 'stereo-rectification'
+  | 'vieth-muller-circle'
+  | 'correlation-matching-windows'
+  | 'cosine-similarity-vectors'
+  | 'ordering-and-dp-stereo'
+  | 'three-camera-disambiguation'
+  // Module 4
+  | 'clustering-segmentation-intro'
+  | 'gestalt-four-strips'
+  | 'figure-ground-nested'
+  | 'clustering-dendrogram'
+  | 'hough-duality'
+  | 'ransac-outliers'
+  | 'm-estimator-curves'
+  // Module 5
+  | 'registration-pipeline'
+  | 'registration-alignment'
+  | 'feature-vs-intensity-reg'
+  | 'surface-contour'
+  | 'range-detection-pipeline'
+  | 'object-recognition-flow'
+  | 'generalized-hough-transform'
+  | 'template-matching'
+  | 'range-3d-recognition-pipeline'
+  | 'perceptual-grouping-gestalt'
+  | 'geometric-hashing';
+
 export interface DiagramSpec {
   id: string;
   title: string;
-  caption: string;
-  type:
-    | 'human-vs-cv'
-    | 'pinhole-geometry'
-    | 'projection-compare'
-    | 'conv-sliding'
-    | 'aliasing-spectrum'
-    | 'epipolar-2d'
-    | 'clustering-dendrogram'
-    | 'hough-duality'
-    | 'ransac-outliers'
-    | 'registration-pipeline'
-    | 'surface-contour';
+  caption?: string;
+  type: DiagramType;
 }
 
 export interface ComparisonTable {
@@ -69,7 +112,7 @@ export interface ImportantQuestion {
     table?: ComparisonTable;
     algorithm?: AlgorithmBlock;
   }[];
-  diagramToDraw?: string;
+  diagram?: DiagramSpec;
   linkedSectionId?: string;
 }
 

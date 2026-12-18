@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, ChevronDown, ChevronRight, Circle, BookOpen, Pencil } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ChevronRight, Circle, BookOpen } from 'lucide-react';
 import { ImportantQuestion } from '../types';
 import { MathDisplay, RichText } from './MathBlock';
+import { ExamDiagram } from './ExamDiagrams';
 
 interface ImportantQuestionsViewProps {
   moduleNumber: number;
@@ -199,12 +200,7 @@ export const ImportantQuestionsView: React.FC<ImportantQuestionsViewProps> = ({
                     </div>
                   ))}
 
-                  {q.diagramToDraw && (
-                    <div className="iq-diagram-note">
-                      <Pencil size={14} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 6 }} />
-                      <strong>Diagram to draw in exam:</strong> {q.diagramToDraw}
-                    </div>
-                  )}
+                  {q.diagram && <ExamDiagram diagram={q.diagram} />}
                 </div>
               )}
             </article>

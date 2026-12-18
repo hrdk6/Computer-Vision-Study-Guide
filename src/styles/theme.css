@@ -43,6 +43,7 @@
   --svg-tint-blue-strong: rgba(59, 130, 246, 0.28);
   --svg-tint-amber: rgba(245, 158, 11, 0.15);
   --svg-tint-green: rgba(16, 185, 129, 0.15);
+  --svg-tint-rose: rgba(248, 113, 113, 0.16);
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
@@ -93,6 +94,7 @@
   --svg-tint-blue-strong: #DBEAFE;
   --svg-tint-amber: #FFFBEB;
   --svg-tint-green: #ECFDF5;
+  --svg-tint-rose: #FEF2F2;
 }
 
 *, *::before, *::after {
@@ -1643,6 +1645,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
     --svg-tint-blue-strong: #DBEAFE;
     --svg-tint-amber: #FFFBEB;
     --svg-tint-green: #ECFDF5;
+    --svg-tint-rose: #FEF2F2;
   }
   .course-rail, .top-utility-bar, .lab-chamber, .topic-jump-bar, .subtopics-directory, .view-segment, .lab-jump-btn, .master-toggle-btn {
     display: none !important;

@@ -415,8 +415,12 @@ E_{dist}(\omega, T) &= \sum_{i=1}^{n} \left| R_{\omega} \cdot P_i + T - P'_i \ri
           ],
         },
       ],
-      diagramToDraw:
-        'Draw a two-panel diagram (Slide 3) showing two misaligned rectangles around origin O on the left and aligned onto a common coordinate frame on the right, followed by the 3-block flow: Identify Tokens -> Match Features -> Apply Transformation.',
+      diagram: {
+        id: 'iq-m5-q1',
+        title: 'Image Registration Coordinate Alignment & 3-Step Flow (Slide 3)',
+        type: 'registration-alignment',
+        caption: 'Registration aligns misaligned images into a common coordinate frame around origin O by identifying tokens, matching features, and applying transformation T.',
+      },
     },
     {
       id: 'm5-q2',
@@ -459,8 +463,12 @@ E_{dist}(\omega, T) &= \sum_{i=1}^{n} \left| R_{\omega} \cdot P_i + T - P'_i \ri
           },
         },
       ],
-      diagramToDraw:
-        'Draw a split comparison block diagram: Top path (Feature-based: Images -> Detect SIFT/ORB Keypoints -> Match Correspondences -> Estimate Transform); Bottom path (Intensity-based: Images -> Compare Pixel Intensities Directly -> Iteratively Optimize Transform).',
+      diagram: {
+        id: 'iq-m5-q2',
+        title: 'Feature-Based vs. Intensity-Based Registration Pipelines (Slide 67)',
+        type: 'feature-vs-intensity-reg',
+        caption: 'Feature-based registration matches sparse keypoints (SIFT/ORB) to estimate a transform, whereas intensity-based methods directly optimize dense pixel similarity.',
+      },
     },
     {
       id: 'm5-q3',
@@ -513,8 +521,12 @@ E_{dist}(\omega, T) &= \sum_{i=1}^{n} \left| R_{\omega} \cdot P_i + T - P'_i \ri
           ],
         },
       ],
-      diagramToDraw:
-        'Draw a smooth 3D ellipsoid above a 2D image plane (Slides 54 & 74): mark the occluding contour separating front-facing and back-facing halves, point P with outward normal N perpendicular to grazing viewing ray v, and projected point p on the 2D image contour.',
+      diagram: {
+        id: 'iq-m5-q3',
+        title: 'Smooth 3D Surface Occluding Contour & Projected 2D Outline (Slides 54 & 74)',
+        type: 'surface-contour',
+        caption: 'The occluding contour separates front-facing and back-facing halves where outward surface normal N is perpendicular to the grazing viewing ray v.',
+      },
     },
     {
       id: 'm5-q4',
@@ -550,8 +562,12 @@ E_{dist}(\omega, T) &= \sum_{i=1}^{n} \left| R_{\omega} \cdot P_i + T - P'_i \ri
           ],
         },
       ],
-      diagramToDraw:
-        'Draw the Range Detection Pipeline: Active Range Sensor -> 3D Point Cloud / Depth Map -> Jump & Crease Edge Extraction + Normal/Curvature Estimation -> Surface Patch Segmentation -> 3D Model Matching (ICP) -> Verified Object Detection.',
+      diagram: {
+        id: 'iq-m5-q4',
+        title: 'Range Data Object Detection Pipeline',
+        type: 'range-detection-pipeline',
+        caption: 'End-to-end 3D detection from active range sensing through jump/crease edge extraction, surface patch segmentation, ICP matching, and verification.',
+      },
     },
     {
       id: 'm5-q5',
@@ -581,8 +597,12 @@ E_{dist}(\omega, T) &= \sum_{i=1}^{n} \left| R_{\omega} \cdot P_i + T - P'_i \ri
           ],
         },
       ],
-      diagramToDraw:
-        'Draw a 5-stage horizontal flowchart: Input Image -> Feature Extraction & Grouping -> Model Database Indexing (Hypothesis) -> Pose Alignment (RANSAC / ICP) -> Rendering & Edge Verification -> Recognized Object + Pose.',
+      diagram: {
+        id: 'iq-m5-q5',
+        title: 'End-to-End Object Recognition Pipeline',
+        type: 'object-recognition-flow',
+        caption: 'Model-based recognition proceeds from feature grouping and hypothesis indexing through RANSAC/ICP pose alignment to rendering-based edge verification.',
+      },
     },
     {
       id: 'm5-q6',
@@ -664,8 +684,12 @@ E_{dist}(\omega, T) &= \sum_{i=1}^{n} \left| R_{\omega} \cdot P_i + T - P'_i \ri
           ],
         },
       ],
-      diagramToDraw:
-        'Draw an arbitrary closed shape with centroid (x_c, y_c), a boundary point (x_b, y_b) showing tangent/gradient angle φ and vector (r, α) pointing to (x_c, y_c), alongside a small R-table mapping φ -> [(r_1, α_1), (r_2, α_2), ...] and an accumulator peak plot.',
+      diagram: {
+        id: 'iq-m5-q7',
+        title: 'Generalized Hough Transform: Arbitrary Shape, R-Table & Accumulator Peak',
+        type: 'generalized-hough-transform',
+        caption: 'Each boundary point with gradient angle φ indexes displacement vectors (r, α) in the R-table to cast votes for the reference centroid (x_c, y_c).',
+      },
     },
     {
       id: 'm5-q8',
@@ -706,8 +730,12 @@ E_{dist}(\omega, T) &= \sum_{i=1}^{n} \left| R_{\omega} \cdot P_i + T - P'_i \ri
           ],
         },
       ],
-      diagramToDraw:
-        'Draw a target image I with a dashed sliding template window T(u, v) at (x, y), pointing to a 2D correlation response map with a sharp peak locating the detected object.',
+      diagram: {
+        id: 'iq-m5-q8',
+        title: 'Sliding Template Matching & 2D Correlation Response Map',
+        type: 'template-matching',
+        caption: 'Sliding template window T(u, v) over target image I produces a 2D response surface whose sharp peak at (x*, y*) pinpoints the matching object.',
+      },
     },
     {
       id: 'm5-q9',
@@ -816,8 +844,12 @@ E_{dist}(\omega, T) &= \sum_{i=1}^{n} \left| R_{\omega} \cdot P_i + T - P'_i \ri
           ],
         },
       ],
-      diagramToDraw:
-        'Draw a 6-block flow: Range Scan (3D Cloud) -> Noise Filter & Normals/Curvature -> 3D Patch/Spin-Image Features -> Model Library Match (Coarse Pose) -> ICP Fine Alignment -> Overlap & Visibility Verification.',
+      diagram: {
+        id: 'iq-m5-q11',
+        title: '3D Object Recognition from Range Data Pipeline',
+        type: 'range-3d-recognition-pipeline',
+        caption: 'Denoised range scans yield local 3D patch/spin-image descriptors for coarse library matching, refined via ICP and confirmed by overlap and visibility checks.',
+      },
     },
     {
       id: 'm5-q12',
@@ -876,8 +908,12 @@ E_{dist}(\omega, T) &= \sum_{i=1}^{n} \left| R_{\omega} \cdot P_i + T - P'_i \ri
           ],
         },
       ],
-      diagramToDraw:
-        'Draw 4 small illustrative Gestalt panels: (1) Proximity (clustered dots), (2) Good Continuity (broken curve linked smoothly across an occluder), (3) Closure (dashed circle perceived as a whole shape), and (4) Parallelism/Symmetry (paired curves forming an object ribbon).',
+      diagram: {
+        id: 'iq-m5-q13',
+        title: 'Perceptual Grouping Cues for Object Detection',
+        type: 'perceptual-grouping-gestalt',
+        caption: 'Proximity, Good Continuity across occlusion, Closure of broken boundaries, and Parallelism/Symmetry assemble fragmented edges into whole object hypotheses.',
+      },
     },
     {
       id: 'm5-q14',
@@ -924,8 +960,12 @@ E_{dist}(\omega, T) &= \sum_{i=1}^{n} \left| R_{\omega} \cdot P_i + T - P'_i \ri
           ],
         },
       ],
-      diagramToDraw:
-        'Draw a 2-part schematic: Left (Model points with chosen basis B defining invariant axes u, v -> stored as (M, B) entries in a 2D hash grid); Right (Scene basis B_s mapping scene points to (u, v) -> table lookup -> vote histogram peaking at the true (M*, B*)).',
+      diagram: {
+        id: 'iq-m5-q14',
+        title: 'Geometric Hashing: Offline Model Indexing & Online Scene Voting',
+        type: 'geometric-hashing',
+        caption: 'Invariant (u, v) coordinates defined by basis pairs store (M, B) entries offline; online scene lookups accumulate votes peaking sharply at the true (M*, B*).',
+      },
     },
     {
       id: 'm5-q15',

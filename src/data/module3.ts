@@ -684,8 +684,12 @@ export const module3Data: ModuleData = {
           ],
         },
       ],
-      diagramToDraw:
-        'Draw two eyes separated by interpupillary distance looking at a man on the curved horopter arc and a tree behind it, with two bottom perception boxes showing the tree shifted left of the man in the left view and right of the man in the right view (Slide 3).',
+      diagram: {
+        id: 'iq-m3-q1',
+        title: 'Human Stereopsis, Horopter & Binocular Disparity (Slide 3)',
+        type: 'stereopsis-horopter',
+        caption: 'Fixing on the man on the horopter shifts the distant tree left in the left eye view and right in the right eye view; the brain fuses this disparity into depth.',
+      },
     },
     {
       id: 'm3-q2',
@@ -705,8 +709,12 @@ export const module3Data: ModuleData = {
           ],
         },
       ],
-      diagramToDraw:
-        'Draw two optical centers O and O\' joined by baseline B, two image planes Π and Π\', a 3D point P above forming the shaded epipolar triangle O-O\'-P, rays O→P and O\'→P piercing Π and Π\' at p and p\', epipoles e and e\' where baseline meets the planes, and epipolar lines l and l\' connecting (p, e) and (p\', e\').',
+      diagram: {
+        id: 'iq-m3-q2',
+        title: 'Epipolar Geometry: Optical Centers, Baseline, Epipoles & Epipolar Lines (Slide 6)',
+        type: 'epipolar-2d',
+        caption: 'Epipolar plane O–O′–P intersects image planes Π and Π′ in epipolar lines l and l′, which pass through epipoles e and e′ on baseline B.',
+      },
     },
     {
       id: 'm3-q3',
@@ -748,8 +756,12 @@ export const module3Data: ModuleData = {
           ],
         },
       ],
-      diagramToDraw:
-        'Draw parallel left and right optical centers O and O\' separated by baseline B, coplanar image planes at distance f in front of O and O\', a 3D point P at depth Z above the baseline, rays OP and O\'P crossing the image planes at x_L and x_R, and label the similar triangles.',
+      diagram: {
+        id: 'iq-m3-q3',
+        title: 'Parallel Stereo Similar Triangles & Depth Equation Z = (f · B) / disparity',
+        type: 'stereo-depth-triangles',
+        caption: 'Similar triangles formed by baseline B, focal length f, and image projections x_L, x_R yield depth inversely proportional to disparity d = x_L − x_R.',
+      },
     },
     {
       id: 'm3-q4',
@@ -790,8 +802,12 @@ export const module3Data: ModuleData = {
             'The 3D intersection of the back-projected rays $O \\rightarrow P$ and $O\' \\rightarrow P$ uniquely determines the 3D position of $P$ in space, completing the reconstruction.',
         },
       ],
-      diagramToDraw:
-        'Draw the Slide 7 triangulation diagram: 3D point P at the top, left optical center O with angled left image plane showing projection p and ray p-O-P, and right optical center O\' with angled right image plane showing projection p\' and ray p\'-O\'-P intersecting at P.',
+      diagram: {
+        id: 'iq-m3-q4',
+        title: '3D Reconstruction by Stereo Triangulation (Slide 7)',
+        type: 'stereo-triangulation',
+        caption: 'Back-projected rays p → O → P and p′ → O′ → P from corresponding stereo observations intersect in 3D space at point P.',
+      },
     },
     {
       id: 'm3-q5',
@@ -844,8 +860,12 @@ export const module3Data: ModuleData = {
           },
         },
       ],
-      diagramToDraw:
-        'Draw Slide 14: image planes Π (with p, q) and Π\' (with p\', q\'), optical centers O and O\', skew rays R and R\' joined by their short perpendicular segment with midpoint P, and reprojection rays meeting at Q.',
+      diagram: {
+        id: 'iq-m3-q5',
+        title: 'Geometric Midpoint (Skew Rays) vs. Non-Linear Reprojection Minimization (Slide 14)',
+        type: 'geometric-vs-algebraic-recon',
+        caption: 'Under noise, rays R and R′ are skew: geometric reconstruction takes midpoint P of the shortest perpendicular bridge, while non-linear estimation finds Q minimizing image reprojection error to q, q′.',
+      },
     },
     {
       id: 'm3-q6',
@@ -874,8 +894,12 @@ export const module3Data: ModuleData = {
           ],
         },
       ],
-      diagramToDraw:
-        'Draw Slide 18: optical centers O and O\' on baseline, tilted planes Π and Π\' with slanted epipolar lines l, l\' meeting at epipoles e, e\', and below them the wide coplanar rectified planes Π̄ and Π̄\' with parallel horizontal epipolar lines l̄, l̄\' containing p̄ and p̄\'.',
+      diagram: {
+        id: 'iq-m3-q6',
+        title: 'Stereo Rectification: Tilted Planes to Coplanar Scanlines (Slide 18)',
+        type: 'stereo-rectification',
+        caption: 'Reprojecting tilted planes Π, Π′ onto coplanar rectified planes Π̄, Π̄′ makes epipolar lines l̄, l̄′ horizontal and collinear, reducing stereo search to 1D.',
+      },
     },
     {
       id: 'm3-q7',
@@ -902,8 +926,12 @@ export const module3Data: ModuleData = {
           ],
         },
       ],
-      diagramToDraw:
-        'Draw Slide 20: a circle (Vieth-Müller Circle) passing through the optical centers of two eyes on the right and a "Fixated dot" on its left rim (rays landing on both fovea centers, angle F), plus a "Disparate dot" farther left outside the circle (rays displaced by r and l on the retinas, angle D).',
+      diagram: {
+        id: 'iq-m3-q7',
+        title: 'Vieth–Müller Circle, Fixation Angle F & Retinal Disparity (Slide 20)',
+        type: 'vieth-muller-circle',
+        caption: 'The fixated dot on the Vieth–Müller circle lands on both fovea centers (angle F, zero disparity), whereas a disparate dot outside the circle produces angle D and retinal offsets r, l.',
+      },
     },
     {
       id: 'm3-q8',
@@ -933,8 +961,12 @@ export const module3Data: ModuleData = {
           ],
         },
       ],
-      diagramToDraw:
-        'Draw Figure 7.9 (Slide 22): left image with 3×5 window at (u, v) and right image with 3×5 window at (u+d, v) along epipolar line v, reshaped into 15-element column vectors w and w\', and plotted as mean-subtracted vectors w − w̄ and w\' − w̄\' separated by angle θ.',
+      diagram: {
+        id: 'iq-m3-q8',
+        title: 'Correlation-Based Stereo Window Matching (Slide 22 · Figure 7.9)',
+        type: 'correlation-matching-windows',
+        caption: '3×5 patches at (u, v) and (u+d, v) along epipolar line v flatten to 15-element vectors w, w′ and are scored by cosine of angle θ after mean subtraction.',
+      },
     },
     {
       id: 'm3-q9',
@@ -965,8 +997,12 @@ export const module3Data: ModuleData = {
           ],
         },
       ],
-      diagramToDraw:
-        'Sketch the 3D vector space from Figure 7.9 (axes w1, w2, wp) showing the two mean-subtracted vectors (w − w̄) and (w\' − w̄\') originating at the origin with angle θ between them.',
+      diagram: {
+        id: 'iq-m3-q9',
+        title: 'Cosine Similarity of Mean-Subtracted Patch Vectors (Figure 7.9)',
+        type: 'cosine-similarity-vectors',
+        caption: 'Subtracting patch means centers both vectors at the origin (removing brightness bias), while cos θ measures alignment independently of contrast scale.',
+      },
     },
     {
       id: 'm3-q10',
@@ -1045,8 +1081,12 @@ export const module3Data: ModuleData = {
           ],
         },
       ],
-      diagramToDraw:
-        'Draw Slide 30 (left: preserved order A,B,C → c,b,a and c\',b\',a\'; right: foreground object D causing occlusion & order flip) and Slide 34 right panel (6×6 DP grid path from (1,1) to (6,6) with diagonal matches and horizontal/vertical occlusion steps).',
+      diagram: {
+        id: 'iq-m3-q11',
+        title: 'Ordering Constraint (Slide 30) & 6×6 Dynamic Programming Grid (Slide 34)',
+        type: 'ordering-and-dp-stereo',
+        caption: 'Smooth surfaces preserve scanline order while small foreground occluders violate it; DP finds the minimum-cost monotonic path with diagonal matches and horizontal/vertical occlusion steps.',
+      },
     },
     {
       id: 'm3-q12',
@@ -1108,8 +1148,12 @@ export const module3Data: ModuleData = {
           ],
         },
       ],
-      diagramToDraw:
-        'Draw Slide 38: four true 3D points A, B, C, D at top, cameras O1 (left), O2 (right), and central O3 (middle), rays from O1 and O2 creating 6 false gray discs (1–6), and a reprojection ray from disc 1 through O3 hitting an empty spot between b3 and a3 on the third image plane.',
+      diagram: {
+        id: 'iq-m3-q13',
+        title: 'Trinocular Stereo Disambiguation with Third Camera O₃ (Slide 38)',
+        type: 'three-camera-disambiguation',
+        caption: 'Rays from O₁ and O₂ create 6 false ghost intersections (1–6); reprojecting ghost 1 through third camera O₃ lands on an empty gap between a₃ and b₃, rejecting the false match.',
+      },
     },
     {
       id: 'm3-q14',

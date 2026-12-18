@@ -716,8 +716,12 @@ export const module1Data: ModuleData = {
           },
         },
       ],
-      diagramToDraw:
-        'Two parallel horizontal block pipelines separated by a dashed divider (Slide 3): Top row = Human Vision System [Bowl of Fruit] → [Eye: Sensing device] → [Brain: Interpreting device] → [bowl, oranges, bananas, lemons, peaches]; Bottom row = Computer Vision System [Input] → [Sensing device: Camera/Webcam] → [Interpreting device: Computer] → [Output labels].',
+      diagram: {
+        id: 'iq-m1-q2',
+        title: 'Human Vision vs. Computer Vision Architecture (Slide 3)',
+        type: 'human-vs-cv',
+        caption: 'Parallel sensing and interpretation stages comparing human eye/brain vision with camera/computer vision.',
+      },
     },
     {
       id: 'm1-q3',
@@ -823,8 +827,12 @@ export const module1Data: ModuleData = {
           ],
         },
       ],
-      diagramToDraw:
-        'Side-view pinhole camera box (Slides 43 & 98): Draw an upright object (candle/arrow) on the right, straight rays from its top and bottom crossing through the small pinhole O in the front wall of the dark box, forming an inverted image on the back image plane at distance −f, plus a dashed upright virtual image plane placed in front of the pinhole at distance +f.',
+      diagram: {
+        id: 'iq-m1-q5',
+        title: 'Pinhole Camera Geometry: Inverted Real Image (−f) & Upright Virtual Plane (+f)',
+        type: 'pinhole-geometry',
+        caption: 'Straight rays cross through pinhole O inside the dark camera box to form an inverted real image at −f and an equivalent upright virtual image at +f.',
+      },
     },
     {
       id: 'm1-q6',
@@ -866,8 +874,12 @@ export const module1Data: ModuleData = {
           latex: String.raw`\tilde{\mathbf{x}} \sim \mathbf{P}\tilde{\mathbf{p}} = \mathbf{K}\begin{bmatrix}\mathbf{R} & \mathbf{t}\end{bmatrix}\tilde{\mathbf{p}}, \qquad \tilde{\mathbf{P}} = \begin{bmatrix}\mathbf{K} & \mathbf{0} \\ \mathbf{0}^T & 1\end{bmatrix}\begin{bmatrix}\mathbf{R} & \mathbf{t} \\ \mathbf{0}^T & 1\end{bmatrix} = \tilde{\mathbf{K}}\mathbf{E}`,
         },
       ],
-      diagramToDraw:
-        'Side-view similar triangles geometry: Optical center O at origin, optical axis Z extending right, virtual image plane perpendicular to Z at distance f, 3D point P(X, Y, Z) at height Y and depth Z, and ray OP intersecting the image plane at height y = f·Y/Z.',
+      diagram: {
+        id: 'iq-m1-q6',
+        title: 'Similar Triangles Perspective Projection (y = f·Y / Z)',
+        type: 'similar-triangles',
+        caption: 'Ray OP passes through the virtual image plane at distance f, forming two similar right triangles yielding x = fX/Z and y = fY/Z.',
+      },
     },
     {
       id: 'm1-q7',
@@ -905,8 +917,12 @@ export const module1Data: ModuleData = {
           ],
         },
       ],
-      diagramToDraw:
-        'Two neat sketches: (1) Camera sensor plane geometry (Slide 44) showing optical center O_c, sensor origin c_s, axes x_s and y_s with pixel spacing ticks s_x and s_y; (2) 3D corner calibration rig (Slide 112) with three orthogonal gridded planes (O_w, i_w, j_w, k_w) projecting point P_i to image point p_i in camera frame (i_c, j_c, k_c).',
+      diagram: {
+        id: 'iq-m1-q7',
+        title: 'Camera Sensor Plane Geometry (Slide 44) & 3D Corner Calibration Rig (Slide 112)',
+        type: 'sensor-and-calibration',
+        caption: 'Intrinsic parameters map camera rays onto sensor pixel coordinates (s_x, s_y, c_x, c_y); known 3D rig corners P_i calibrate K, R, and t.',
+      },
     },
     {
       id: 'm1-q8',
@@ -953,8 +969,12 @@ export const module1Data: ModuleData = {
           ],
         },
       ],
-      diagramToDraw:
-        'Right-triangle projection diagram (Slide 45): Horizontal optical axis from focal point vertex through vertical image plane at distance f out to depth Z; upper triangle leg at angle θ_H/2 meeting the image plane at vertical height W/2, plus a ray passing through (x, y, 1) to 3D point (X, Y, Z).',
+      diagram: {
+        id: 'iq-m1-q8',
+        title: 'Focal Length, Sensor Width & Horizontal Field of View Geometry (Slide 45)',
+        type: 'fov-triangle',
+        caption: 'The upper focal right triangle with adjacent leg f and opposite leg W/2 yields tan(θ_H / 2) = W / (2f).',
+      },
     },
     {
       id: 'm1-q9',
@@ -1003,8 +1023,12 @@ export const module1Data: ModuleData = {
           },
         },
       ],
-      diagramToDraw:
-        'Three-panel projection diagram (Slides 41–42, 110): (1) Perspective with rays converging at O; (2) Weak-perspective/Orthographic with horizontal perpendicular projection from P, Q onto reference plane Π_r followed by rays through O to image plane π; (3) Paraperspective with slanted rays parallel to line OR projecting P, Q onto Π_r followed by rays through O to π.',
+      diagram: {
+        id: 'iq-m1-q9',
+        title: 'Perspective vs. Weak-Perspective / Orthographic vs. Paraperspective Projection',
+        type: 'projection-compare',
+        caption: 'Perspective rays converge at O, weak-perspective projects orthogonally onto reference plane Π_r before scaling, and paraperspective projects parallel to centroid ray OR.',
+      },
     },
     {
       id: 'm1-q10',
@@ -1060,8 +1084,12 @@ export const module1Data: ModuleData = {
           },
         },
       ],
-      diagramToDraw:
-        'Axis-angle 3D geometric diagram (Slide 32): Draw vertical unit axis n̂ perpendicular to a tilted plane, original vector v split into vertical v_∥ and in-plane v_⊥, perpendicular vector v_× in the plane, rotated in-plane vector u_⊥ at angle θ from v_⊥, and final rotated vector u rising to the same height as v.',
+      diagram: {
+        id: 'iq-m1-q10',
+        title: 'Rodrigues Axis-Angle 3D Rotation Geometry (Slide 32)',
+        type: 'rodrigues-axis-angle',
+        caption: 'Vector v decomposes into invariant axis component v_∥ and in-plane component v_⊥ rotated by angle θ toward v_× = n̂ × v to give u = v_∥ + u_⊥.',
+      },
     },
   ],
 };

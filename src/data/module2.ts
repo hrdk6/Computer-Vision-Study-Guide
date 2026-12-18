@@ -539,8 +539,12 @@ R\!\left(\sum_i f_i \operatorname{Shift}(\operatorname{box}_\epsilon, x_i)\right
           ],
         },
       ],
-      diagramToDraw:
-        'A (2k+1)×(2k+1) pixel neighborhood window centered at (i, j) feeding weighted inputs into output pixel R(i, j), plus a quick sketch comparing Original → Gaussian Blur vs. Sobel Edge Detection.',
+      diagram: {
+        id: 'iq-m2-q1',
+        title: 'Linear Filter Neighborhood Weighting & Filtering Effects',
+        type: 'linear-filter-overview',
+        caption: 'Each output pixel R(i, j) is a weighted linear combination of its (2k+1)×(2k+1) neighborhood; kernel choice yields smoothing (Gaussian) or edge detection (Sobel).',
+      },
     },
 
     {
@@ -577,8 +581,12 @@ R\!\left(\sum_i f_i \operatorname{Shift}(\operatorname{box}_\epsilon, x_i)\right
           paragraph: String.raw`The statement "$H$ has been convolved with $F$ to yield $R$" indicates that the convolution process has applied the filter kernel $H$ across the input image $F$ to produce the filtered output image $R$.`,
         },
       ],
-      diagramToDraw:
-        'An input pixel grid F with a highlighted 3×3 neighborhood, a 3×3 convolution kernel H, and an arrow pointing to the single weighted-sum output pixel R(i, j).',
+      diagram: {
+        id: 'iq-m2-q2',
+        title: '2D Discrete Convolution with a 3×3 Kernel H',
+        type: 'conv-kernel-grid',
+        caption: 'The flipped 3×3 kernel H multiplies the local neighborhood in input image F and sums to produce output pixel R(i, j).',
+      },
     },
 
     {
@@ -615,8 +623,12 @@ R\!\left(\sum_i f_i \operatorname{Shift}(\operatorname{box}_\epsilon, x_i)\right
           ],
         },
       ],
-      diagramToDraw:
-        'A three-panel comparison sketch: Original textured image → Box averaging (blurred with boxy artifacts) → Gaussian fuzzy blob smoothing (clean blur without blocky artifacts).',
+      diagram: {
+        id: 'iq-m2-q3',
+        title: 'Original Image vs. Box Averaging vs. Gaussian Smoothing',
+        type: 'box-vs-gaussian-blur',
+        caption: 'Uniform box averaging introduces blocky horizontal/vertical artifacts, whereas isotropic Gaussian weighting gives smooth, natural blur.',
+      },
     },
 
     {
@@ -653,8 +665,12 @@ R\!\left(\sum_i f_i \operatorname{Shift}(\operatorname{box}_\epsilon, x_i)\right
           ],
         },
       ],
-      diagramToDraw:
-        'A 3D symmetric bell-shaped surface over x and y axes centered at (0, 0), marking the peak at the center and showing a narrow bell (small σ) versus a wide bell (large σ).',
+      diagram: {
+        id: 'iq-m2-q4',
+        title: 'Symmetric 2D Gaussian Bell G_σ(x, y) & Effect of σ',
+        type: 'gaussian-bell-sigma',
+        caption: 'Peak height at (0, 0) scales inversely with σ²; small σ yields a narrow sharp bell (light blur), while large σ yields a wide flat bell (strong blur).',
+      },
     },
 
     {
@@ -689,8 +705,12 @@ R\!\left(\sum_i f_i \operatorname{Shift}(\operatorname{box}_\epsilon, x_i)\right
           ],
         },
       ],
-      diagramToDraw:
-        'A (2k+1)×(2k+1) discrete grid overlaid under the continuous 3D Gaussian bell, highlighting the center cell (k+1, k+1) directly beneath the peak at (0, 0).',
+      diagram: {
+        id: 'iq-m2-q5',
+        title: 'Discretizing G_σ(x, y) onto a (2k+1)×(2k+1) Kernel Grid H_ij',
+        type: 'discrete-gaussian-grid',
+        caption: 'Centering offset x = i − k − 1, y = j − k − 1 places the peak of the continuous Gaussian bell directly at cell (k+1, k+1).',
+      },
     },
 
     {
@@ -729,8 +749,12 @@ R\!\left(\sum_i f_i \operatorname{Shift}(\operatorname{box}_\epsilon, x_i)\right
           ],
         },
       ],
-      diagramToDraw:
-        'A horizontal strip of three pixels h(i-1, j), h(i, j), h(i+1, j) showing the symmetric difference h(i+1, j) − h(i-1, j) along the x-axis.',
+      diagram: {
+        id: 'iq-m2-q6',
+        title: 'Symmetric Finite Difference Along the Horizontal x-Axis',
+        type: 'finite-diff-strip',
+        caption: 'Adjacent pixels h(i−1, j) and h(i+1, j) approximate the horizontal partial derivative ∂h/∂x ≈ h(i+1, j) − h(i−1, j).',
+      },
     },
 
     {
@@ -764,8 +788,12 @@ R\!\left(\sum_i f_i \operatorname{Shift}(\operatorname{box}_\epsilon, x_i)\right
           ],
         },
       ],
-      diagramToDraw:
-        'A step intensity change across columns (e.g., 20 | 20 | 95 | 95) convolved with the 3×3 kernel [0 0 0; 1 0 -1; 0 0 0], showing zero response on flat areas and a strong peak (+75) right on the boundary.',
+      diagram: {
+        id: 'iq-m2-q7',
+        title: 'Step Edge Response of Partial Derivative Kernel H (∂/∂x)',
+        type: 'conv-sliding',
+        caption: 'Convolving [0 0 0; 1 0 −1; 0 0 0] across a 20 → 95 step edge yields 0 on uniform regions and a sharp +75 peak right on the vertical boundary.',
+      },
     },
 
     {
@@ -804,8 +832,12 @@ R\!\left(\sum_i f_i \operatorname{Shift}(\operatorname{box}_\epsilon, x_i)\right
           ],
         },
       ],
-      diagramToDraw:
-        'Two small camera frames side by side: (1) light at center producing a bright blob at center; (2) shifted light toward periphery producing the identical bright blob translated by the same offset.',
+      diagram: {
+        id: 'iq-m2-q8',
+        title: 'Physical Illustration of Shift Invariance (Slide 11)',
+        type: 'shift-invariance-camera',
+        caption: 'Translating the point light source by (Δx, Δy) produces the exact same output blob shifted by the identical offset.',
+      },
     },
 
     {
@@ -854,8 +886,12 @@ R\!\left(\sum_i f_i \operatorname{Shift}(\operatorname{box}_\epsilon, x_i)\right
           ],
         },
       ],
-      diagramToDraw:
-        'A flow diagram showing discrete signal f decomposed into shifted impulses f_i·Shift(e_0, i) → passing through shift-invariant linear system R → producing shifted scaled impulse responses f_i·Shift(g, i) summed into R(f) = g * f.',
+      diagram: {
+        id: 'iq-m2-q9',
+        title: 'Impulse Decomposition & LSI Convolution Derivation: R(f) = g * f',
+        type: 'lsi-impulse-derivation',
+        caption: 'Superposition, scaling, and shift invariance map shifted input impulses directly to summed shifted impulse responses g = R(e₀).',
+      },
     },
 
     {
@@ -897,8 +933,12 @@ R\!\left(\sum_i f_i \operatorname{Shift}(\operatorname{box}_\epsilon, x_i)\right
           ],
         },
       ],
-      diagramToDraw:
-        'A 2D unit impulse matrix E_00 (single 1 at center, 0s elsewhere) feeding into system R to produce impulse response matrix G, followed by G * F = R.',
+      diagram: {
+        id: 'iq-m2-q10',
+        title: '2D Unit Impulse E₀₀, Impulse Response G = R(E₀₀) & Convolution G * F',
+        type: 'impulse-response-2d',
+        caption: 'Passing a single 2D unit impulse E₀₀ through an LSI system reveals G, which completely characterizes R(F) = G * F for any input image F.',
+      },
     },
   ],
 };

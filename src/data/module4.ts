@@ -823,8 +823,12 @@ p(\boldsymbol{x} \mid \Theta) &= \sum_i p(\boldsymbol{x} \mid \theta_l)\,\pi_l, 
           ],
         },
       ],
-      diagramToDraw:
-        'Draw a simple 2-panel sketch: (Left) Unlabeled scatter points in feature space → (Right) Three color-coded clusters, plus a small split-screen image showing an original scene partitioned into distinct segmented regions.',
+      diagram: {
+        id: 'iq-m4-q1',
+        title: 'Image Segmentation by Unsupervised Feature-Space Clustering',
+        type: 'clustering-segmentation-intro',
+        caption: 'Grouping unlabeled pixel feature vectors into distinct clusters directly partitions the original scene into coherent segmented regions.',
+      },
     },
 
     {
@@ -873,8 +877,12 @@ p(\boldsymbol{x} \mid \Theta) &= \sum_i p(\boldsymbol{x} \mid \theta_l)\,\pi_l, 
             'The slides also list five additional Gestalt grouping factors: **Parallelism** (parallel curves), **Closure** (filling gaps to complete shapes like a broken circle), **Symmetry** (symmetric halves like a heart), **Continuity** (following smooth continuous curves), and **Familiar Configuration** (recognizing a smiley face from scattered dots).',
         },
       ],
-      diagramToDraw:
-        'Draw the 4 horizontal 6-circle strips from Slide 12: (1) Proximity (3 close pairs), (2) Similarity (2 hollow, 2 solid, 2 hollow circles), (3) Common Fate (matching arrow directions on outer pairs vs. opposite arrows on middle pair), and (4) Common Region (ovals enclosing pairs of circles).',
+      diagram: {
+        id: 'iq-m4-q2',
+        title: 'Gestalt Principles of Perceptual Grouping (Slide 12)',
+        type: 'gestalt-four-strips',
+        caption: 'Visual tokens group naturally by spatial closeness (Proximity), shared appearance (Similarity), coherent motion (Common Fate), or shared enclosure (Common Region).',
+      },
     },
 
     {
@@ -903,8 +911,12 @@ p(\boldsymbol{x} \mid \Theta) &= \sum_i p(\boldsymbol{x} \mid \theta_l)\,\pi_l, 
           ],
         },
       ],
-      diagramToDraw:
-        'Draw the nested boxes from Slide 9: outer white square outline → inner white rectangle outline → solid black rectangle → centered solid white circle, labeling the two interpretations ("White circle as part of object" vs. "White circle as a hole showing background").',
+      diagram: {
+        id: 'iq-m4-q3',
+        title: 'Figure–Ground Segmentation Ambiguity (Slide 9)',
+        type: 'figure-ground-nested',
+        caption: 'The identical nested stimulus supports two valid perceptual segmentations: the centered white circle as part of the foreground object or as a hole showing the background.',
+      },
     },
 
     {
@@ -1014,8 +1026,12 @@ p(\boldsymbol{x} \mid \Theta) &= \sum_i p(\boldsymbol{x} \mid \theta_l)\,\pi_l, 
           ],
         },
       ],
-      diagramToDraw:
-        'Draw the 6-point scatter plot (two groups: {1, 2, 3} and {4, 5, 6}) beside its single-link dendrogram with a vertical "Distance" axis and a dashed horizontal cut line slicing the two long upper branches into 2 clusters.',
+      diagram: {
+        id: 'iq-m4-q5',
+        title: 'Single-Link Clustering Scatter Plot & Dendrogram Cut',
+        type: 'clustering-dendrogram',
+        caption: 'Slicing the dendrogram horizontally across the longest vertical distance gap partitions the 6 points cleanly into two clusters {1, 2, 3} and {4, 5, 6}.',
+      },
     },
 
     {
@@ -1167,8 +1183,12 @@ p(\boldsymbol{x} \mid \Theta) &= \sum_i p(\boldsymbol{x} \mid \theta_l)\,\pi_l, 
           ],
         },
       ],
-      diagramToDraw:
-        'Draw Image Space (x, y) with 3 collinear points on the left and an Accumulator Array (θ, r) on the right showing 3 sinusoidal curves intersecting at one highlighted peak cell.',
+      diagram: {
+        id: 'iq-m4-q9',
+        title: 'Hough Transform Duality: Image Space to Accumulator Array (θ, r)',
+        type: 'hough-duality',
+        caption: 'Each collinear edge point casts a sinusoidal vote curve in (θ, r) space; all curves intersect at one peak accumulator cell defining the detected line.',
+      },
     },
 
     {
@@ -1214,8 +1234,12 @@ p(\boldsymbol{x} \mid \Theta) &= \sum_i p(\boldsymbol{x} \mid \theta_l)\,\pi_l, 
           latex: String.raw`\mathrm{E}[k] = w^{-n}, \qquad SD(k) = \frac{\sqrt{1 - w^n}}{w^n}, \qquad (1 - w^n)^k = z \;\Longrightarrow\; k = \frac{\log(z)}{\log(1 - w^n)}`,
         },
       ],
-      diagramToDraw:
-        'Draw two scatter plots side by side: (Left) Least Squares line pulled far off the diagonal inlier cluster by one outlier; (Right) RANSAC line surrounded by a ±t consensus band capturing all inliers while rejecting the outlier.',
+      diagram: {
+        id: 'iq-m4-q10',
+        title: 'Least Squares Sensitivity to Outliers vs. RANSAC Consensus Band',
+        type: 'ransac-outliers',
+        caption: 'Quadratic least-squares error is skewed by a single gross outlier, while RANSAC finds the maximal inlier consensus set within threshold ±t and refits cleanly.',
+      },
     },
 
     {
@@ -1266,8 +1290,12 @@ p(\boldsymbol{x} \mid \Theta) &= \sum_i p(\boldsymbol{x} \mid \theta_l)\,\pi_l, 
           ],
         },
       ],
-      diagramToDraw:
-        'Sketch the Slide 69 plot comparing the steep unbounded parabola y = x^2 with the three bounded M-estimator curves ρ(x; σ) = x^2 / (σ^2 + x^2) for σ^2 = 0.1, 1, 10 saturating at y = 1.',
+      diagram: {
+        id: 'iq-m4-q11',
+        title: 'Unbounded Quadratic Loss vs. Bounded M-Estimator ρ(x; σ) (Slide 69)',
+        type: 'm-estimator-curves',
+        caption: 'Unlike y = x² which penalizes outliers unboundedly, ρ(x; σ) = x²/(σ² + x²) saturates at y = 1 across scales σ² = 0.1, 1, 10.',
+      },
     },
 
     {
